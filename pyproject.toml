@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scenario-forge-abc-workflow"
+version = "0.1.0"
+description = "Workflow orchestrator: scenario_forge → ABC Verification → Hades/Echo/Nemesis Processing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Proprietary"}
+authors = [
+    {name = "GH Systems"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    # Note: ABC components must be available via ABC repository
+    # scenario-forge dependency (if available as package, otherwise install separately)
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[tool.setuptools]
+packages = ["scenario_forge_abc_workflow"]
+
+[tool.setuptools.package-data]
+scenario_forge_abc_workflow = ["py.typed"]
+
